@@ -14,9 +14,9 @@
 
 <br />
 
-<img src="img/01-hero.png" alt="Astralis hero section showing Milky Way and ALMA observatory timelapse video background, navigation bar, and stellar metrics" width="860" />
+<img src="img/01-hero.png" alt="Astralis hero section showing Milky Way and ALMA observatory timelapse video background, navigation bar, and asymmetric cosmic ledger" width="860" />
 
-<sub>The landing view: looping 1080p Milky Way &amp; ALMA observatory timelapse video background, clean navigation bar, and cosmic overview metrics.</sub>
+<sub>The landing view: looping 1080p Milky Way &amp; ALMA observatory timelapse video background, editorial hero typography, and cosmic scale ledger.</sub>
 
 <br />
 
@@ -96,32 +96,31 @@ Astronomy resources are often split between dense academic tables and overly fla
 ### 1. Full-bleed observatory timelapse hero
 
 * Looping 1080p Milky Way &amp; ALMA radio telescope timelapse video (`public/videos/hero-cosmos.mp4`) with a local JPEG poster (`public/videos/hero-cosmos-poster.jpg`) for immediate first paint.
-* Balanced gradient scrim ensuring effortless legibility for the hero headline, action buttons, and bottom cosmic metrics bar (`~200 Billion Trillion` stars, `2,400 – 50,000 K` surface temperature span, `13.8 Billion Years` of stellar light).
+* Asymmetric editorial layout pairing headline &amp; navigation actions with a hairline cosmic scale ledger (`~200 Billion Trillion` stars, `2,400 – 50,000 K` surface temperature span, `13.8 Billion Years` of stellar light).
 
 ### 2. Interactive stellar anatomy explorer
 
-* Four clickable interior zone tabs: **Thermonuclear Core**, **Radiative &amp; Convective Zones**, **Photosphere**, and **Chromosphere &amp; Corona**.
-* Displays exact temperature and structural depth alongside an extreme-ultraviolet NASA Solar Dynamics Observatory (`AIA 171 Å`) photograph.
+* Borderless NASA Solar Dynamics Observatory (`AIA 171 Å`) coronal photography paired with an expandable hairline accordion covering **Thermonuclear Core**, **Radiative &amp; Convective Zones**, **Photosphere**, and **Chromosphere &amp; Corona**.
 
 ### 3. Morgan–Keenan spectral classification (`O · B · A · F · G · K · M`)
 
-* Interactive 7-class selector with color-coded indicators.
-* Dynamic CSS radial star orb matching each class's physical blackbody color (*Sapphire Blue*, *Ice Blue-White*, *Astral White*, *Champagne Ivory*, *Solar Gold*, *Amber Bronze*, *Crimson Ember*).
+* Continuous 7-class horizontal spectrum selector bar.
+* Live **3D WebGL solar/stellar photosphere simulation** (`Star3DCanvas.tsx`) featuring procedural 3D convection granulation, sunspot pores, limb darkening, volumetric corona, and drag-to-rotate interaction across all seven spectral temperatures.
 * Displays Milky Way prevalence, surface temperature, mass (`M☉`), luminosity (`L☉`), lifespan, and benchmark star examples (*Rigel*, *Sirius A*, *The Sun*, *Proxima Centauri*, etc.).
 
-### 4. Five-stage stellar evolution timeline
+### 4. Five-stage stellar evolution stage
 
-* Alternating editorial cards covering **Stage 01: Stellar Nebula**, **Stage 02: Protostar &amp; Ignition**, **Stage 03: Main Sequence**, **Stage 04: Giant &amp; Supernova**, and **Stage 05: Stellar Remnant**.
-* Each stage is paired with real telescope photography (*Carina Nebula Cosmic Cliffs*, *W5 Star-Forming Region*, *Solar Corona*, *Crab Nebula*, *Southern Ring Nebula*).
+* Interactive chapter stage (**01 Stellar Nebula**, **02 Protostar &amp; Ignition**, **03 Main Sequence**, **04 Giant &amp; Supernova**, **05 Stellar Remnant**) with previous/next controls and direct stage selector.
+* Paired with real telescope photography (*Carina Nebula Cosmic Cliffs*, *W5 Star-Forming Region*, *Solar Corona*, *Crab Nebula*, *Southern Ring Nebula*).
 
-### 5. Notable stars catalog
+### 5. Notable stars registry
 
-* Six curated reference cards (*Sirius A*, *Betelgeuse*, *Rigel*, *Vega*, *Polaris*, *Proxima Centauri*) showing constellation, spectral type, distance in light-years, classification badge, and highlights.
+* Clean observatory ledger table covering six benchmark stars (*Sirius A*, *Betelgeuse*, *Rigel*, *Vega*, *Polaris*, *Proxima Centauri*) with constellation, spectral type, distance in light-years, classification, and highlights.
 
 ### 6. Filterable NASA observatory gallery &amp; lightbox
 
-* Category filters (**All**, **Stellar Nursery**, **Remnant**, **Main Sequence**) across six observatory plates.
-* Clicking any card opens a full-bleed **Lightbox Modal** with telescope source, distance, and astronomical notes, dismissible via backdrop click, close button, or `Escape`.
+* Asymmetric photo-first grid with a panoramic lead plate and category filters (**All**, **Stellar Nursery**, **Remnant**, **Main Sequence**) across six observatory plates.
+* Clicking any plate opens a full-bleed **Lightbox Modal** with telescope source, distance, and astronomical notes, dismissible via backdrop click, close button, or `Escape`.
 
 ---
 
@@ -129,18 +128,18 @@ Astronomy resources are often split between dense academic tables and overly fla
 
 > The landing hero view is shown at the top of this README. Below are the main interactive sections captured at `1440×900` HD resolution. All README screenshots live in the [`img/`](./img) folder.
 
-### Stellar Anatomy &amp; Spectral Classification
+### Stellar Structure &amp; 3D Spectral Explorer
 
-| Anatomy of a Star | Spectral Types (O – M) |
+| How a Star Works Inside | Spectral Types (O – M) |
 |:---:|:---:|
-| ![Anatomy of a Star section with NASA SDO solar corona photo and interactive layer tabs](img/02-anatomy.png) | ![Spectral Types O-M explorer showing Blue-White Giants Class B star preview and metrics](img/03-spectrum.png) |
-| Interactive 4-layer stellar interior explorer paired with NASA SDO extreme-ultraviolet solar imagery. | Interactive Morgan–Keenan classifier displaying Class B (*Blue-White Giants*) radiance and stellar metrics. |
+| ![How a Star Works Inside section with NASA SDO solar corona photo and hairline accordion](img/02-anatomy.png) | ![Spectral Types O-M explorer showing interactive 3D WebGL Class G Sun simulation and metrics](img/03-spectrum.png) |
+| Borderless NASA SDO extreme-ultraviolet solar imagery paired with the 4-layer hairline accordion. | Interactive Morgan–Keenan spectrum bar with a live draggable 3D WebGL Sun simulation (Class G). |
 
 ### Observatory Gallery
 
-<img src="img/04-gallery.png" alt="Observatory Gallery showing category filters and 6 NASA Webb, Hubble, Spitzer, and SDO deep-space cards" width="860" />
+<img src="img/04-gallery.png" alt="Observatory Gallery showing panoramic Cosmic Cliffs of Carina plate, filters, and NASA Webb, Hubble, and Spitzer plates" width="860" />
 
-<sub>Filterable deep-space archive showcasing imagery from James Webb, Hubble, Spitzer, and NASA SDO with click-to-inspect lightbox previews.</sub>
+<sub>Asymmetric photo-first archive showcasing imagery from James Webb, Hubble, Spitzer, and NASA SDO with click-to-inspect lightbox previews.</sub>
 
 ---
 
@@ -151,11 +150,11 @@ Astronomy resources are often split between dense academic tables and overly fla
 ```mermaid
 flowchart LR
     subgraph Browser["Client Browser (React 19 SPA)"]
-        UI["App.tsx UI Sections"]
+        UI["App.tsx Editorial Sections"]
+        GL["Star3DCanvas.tsx (WebGL GLSL Star Shader)"]
         DATA["starsData.ts Typed Catalog"]
-        STATE["React State (Layer, Spectral Class, Filter, Lightbox)"]
+        UI --- GL
         UI --- DATA
-        UI --- STATE
     end
 
     subgraph Assets["Static Public Media"]
@@ -166,7 +165,7 @@ flowchart LR
     UI -->|HTML5 Video & Img Tags| Assets
 ```
 
-Astralis runs completely client-side with zero external API keys or backend dependencies. All astronomical tables and image metadata live in `src/data/starsData.ts`, compiled alongside React and Tailwind CSS by Vite into a lightweight static bundle.
+Astralis runs completely client-side with zero external API keys or backend dependencies. All astronomical tables and image metadata live in `src/data/starsData.ts`, while `src/components/Star3DCanvas.tsx` renders the interactive 3D photosphere shader in real time using native WebGL.
 
 ---
 
@@ -175,6 +174,7 @@ Astralis runs completely client-side with zero external API keys or backend depe
 | Category | Technology |
 |---|---|
 | **Frontend** | [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) |
+| **3D Star Shader** | Native WebGL GLSL (`src/components/Star3DCanvas.tsx`) |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite` |
 | **Icons** | [Lucide React](https://lucide.dev/) |
 | **Typography** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) &amp; [Inter](https://fonts.google.com/specimen/Inter) |
@@ -192,10 +192,12 @@ starborn/
 │   ├── images/                 # NASA Webb, Hubble, Spitzer & SDO photography (6 files)
 │   └── videos/                 # 1080p ALMA Milky Way timelapse & poster image
 ├── src/
+│   ├── components/
+│   │   └── Star3DCanvas.tsx    # Interactive WebGL 3D solar/star photosphere shader
 │   ├── data/
 │   │   └── starsData.ts        # Typed stellar anatomy, spectral classes, stages, catalog & gallery data
 │   ├── App.tsx                 # Main application layout, interactive tabs, filters & lightbox
-│   ├── index.css               # Tailwind CSS v4 import, font tokens & corona pulse animation
+│   ├── index.css               # Tailwind CSS v4 import, font tokens & scroll offset
 │   └── main.tsx                # React 19 entry point
 ├── index.html                  # HTML entry point & Google Fonts
 ├── metadata.json               # Project metadata
