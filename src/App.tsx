@@ -169,53 +169,32 @@ export default function App() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8">
-          <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
-            {/* Editorial Headline & Copy */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
-                Astrophysics &amp; Stellar Atlas
-              </p>
-              <h1 className="mt-3 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-6xl lg:text-7xl">
-                Understanding the Stars
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                From cold molecular nurseries to thermonuclear fusion and supernova remnants—an interactive guide to stellar physics backed by real NASA and ESO observations.
-              </p>
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+              Astrophysics &amp; Stellar Atlas
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-6xl lg:text-7xl">
+              Understanding the Stars
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              From cold molecular nurseries to thermonuclear fusion and supernova remnants—an interactive guide to stellar physics backed by real NASA and ESO observations.
+            </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#anatomy"
-                  className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-300"
-                >
-                  <span>Explore Structure</span>
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#gallery"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-slate-950/60 px-5 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/40"
-                >
-                  <Telescope className="h-4 w-4 text-amber-300" />
-                  <span>Observatory Plates</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Clean Hairline Ledger Stats */}
-            <div className="lg:col-span-5">
-              <dl className="divide-y divide-white/15 border-y border-white/15 bg-[#060913]/45 backdrop-blur-sm">
-                <div className="flex items-baseline justify-between gap-4 px-2 py-3.5">
-                  <dt className="text-xs text-slate-300">Observable Universe</dt>
-                  <dd className="font-display text-lg font-semibold text-white">~200 Billion Trillion Stars</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 px-2 py-3.5">
-                  <dt className="text-xs text-slate-300">Photosphere Spectrum</dt>
-                  <dd className="font-display text-lg font-semibold text-white">2,400 – 50,000 K</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 px-2 py-3.5">
-                  <dt className="text-xs text-slate-300">Cosmic Timeline</dt>
-                  <dd className="font-display text-lg font-semibold text-white">13.8 Billion Years</dd>
-                </div>
-              </dl>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#anatomy"
+                className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-300"
+              >
+                <span>Explore Structure</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#gallery"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-slate-950/60 px-5 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/40"
+              >
+                <Telescope className="h-4 w-4 text-amber-300" />
+                <span>Observatory Plates</span>
+              </a>
             </div>
           </div>
         </div>

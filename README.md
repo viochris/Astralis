@@ -14,9 +14,9 @@
 
 <br />
 
-<img src="img/01-hero.png" alt="Astralis hero section showing Milky Way and ALMA observatory timelapse video background, navigation bar, and asymmetric cosmic ledger" width="860" />
+<img src="img/01-hero.png" alt="Astralis hero section showing Milky Way and ALMA observatory timelapse video background, navigation bar, and clean editorial headline" width="860" />
 
-<sub>The landing view: looping 1080p Milky Way &amp; ALMA observatory timelapse video background, editorial hero typography, and cosmic scale ledger.</sub>
+<sub>The landing view: looping 1080p Milky Way &amp; ALMA observatory timelapse video background with clean editorial typography and navigation.</sub>
 
 <br />
 
@@ -96,7 +96,7 @@ Astronomy resources are often split between dense academic tables and overly fla
 ### 1. Full-bleed observatory timelapse hero
 
 * Looping 1080p Milky Way &amp; ALMA radio telescope timelapse video (`public/videos/hero-cosmos.mp4`) with a local JPEG poster (`public/videos/hero-cosmos-poster.jpg`) for immediate first paint.
-* Asymmetric editorial layout pairing headline &amp; navigation actions with a hairline cosmic scale ledger (`~200 Billion Trillion` stars, `2,400 – 50,000 K` surface temperature span, `13.8 Billion Years` of stellar light).
+* Clean bottom-left editorial hero composition pairing the headline, concise overview, and section jump links directly over the unobstructed timelapse footage.
 
 ### 2. Interactive stellar anatomy explorer
 
