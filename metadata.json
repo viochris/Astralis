@@ -1,8 +1,6 @@
 {
-  "name": "Starborn - 3D Celestial Storytelling",
-  "description": "A scroll-driven 3D cosmological storytelling experience that morphs a single Three.js particle system across the five stages of a star's life cycle.",
+  "name": "Astralis - Guide to the Stars & Stellar Evolution",
+  "description": "An interactive guide to stars, spectral classification, internal stellar anatomy, and NASA Webb, Hubble, Spitzer & SDO deep-space photography.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": []
 }
