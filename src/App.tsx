@@ -141,7 +141,7 @@ export default function App() {
       </header>
 
       {/* ====================================================================
-          HERO — EDITORIAL ASYMMETRIC LAYOUT OVER MILKY WAY VIDEO
+          HERO: EDITORIAL LAYOUT OVER MILKY WAY VIDEO
           ==================================================================== */}
       <section
         id="top"
@@ -177,7 +177,7 @@ export default function App() {
               Understanding the Stars
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              From cold molecular nurseries to thermonuclear fusion and supernova remnants—an interactive guide to stellar physics backed by real NASA and ESO observations.
+              Every star begins inside a dark cloud of interstellar gas and dust before gravity ignites nuclear fusion at its core. Explore internal stellar structure, compare spectral temperatures in real-time 3D, and browse telescope imagery from NASA and ESO.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -201,7 +201,7 @@ export default function App() {
       </section>
 
       {/* ====================================================================
-          01 — STELLAR ANATOMY (BORDERLESS SPLIT + HAIRLINE ACCORDION)
+          01: STELLAR ANATOMY (BORDERLESS SPLIT + HAIRLINE ACCORDION)
           ==================================================================== */}
       <section id="anatomy" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
@@ -229,7 +229,7 @@ export default function App() {
               How a Star Works Inside
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
-              A star stays stable through hydrostatic equilibrium—gravity pulling inward, nuclear fusion pressure pushing outward. Select any zone to inspect its conditions.
+              Stars remain stable for billions of years through hydrostatic equilibrium, a continuous balance where inward gravitational collapse is countered by outward thermal pressure from nuclear fusion. Select any layer below to examine how energy travels from the core to open space.
             </p>
 
             <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
@@ -278,19 +278,19 @@ export default function App() {
       </section>
 
       {/* ====================================================================
-          02 — SPECTRAL CLASSIFICATION (NATURAL 3D WEBGL SUN/STAR + SPECTRUM BAR)
+          02: SPECTRAL CLASSIFICATION (NATURAL 3D WEBGL SUN/STAR + SPECTRUM BAR)
           ==================================================================== */}
       <section id="spectrum" className="border-y border-white/10 bg-[#080c17] py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-              02 · Morgan–Keenan Scale
+              02 · Morgan-Keenan Scale
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Stellar Temperature &amp; Spectral Classes
+              Stellar Temperature and Spectral Classes
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-400">
-              A star&apos;s surface temperature dictates its color—from scorching blue O-type supergiants to cool red M-type dwarfs. Choose a spectral class to inspect its live 3D photosphere simulation.
+              A star&apos;s surface temperature determines both its color and the absorption lines visible in its light, ranging from scorching blue O-type supergiants down to cool red M-type dwarfs. Choose any spectral class below to inspect its 3D photosphere simulation and physical properties.
             </p>
           </div>
 
@@ -339,7 +339,7 @@ export default function App() {
                 spotStrength={spotStrengthMap[activeSpectral.code] ?? 0.5}
               />
               <p className="mt-1 text-xs text-slate-400">
-                Class {activeSpectral.code} · {activeSpectral.colorName} — drag sphere to rotate
+                Class {activeSpectral.code} ({activeSpectral.colorName}). Drag the sphere to rotate it manually.
               </p>
             </div>
 
@@ -403,17 +403,20 @@ export default function App() {
       </section>
 
       {/* ====================================================================
-          03 — STELLAR EVOLUTION (INTERACTIVE CHAPTER STAGE, NO STACKED CARD WALLS)
+          03: STELLAR EVOLUTION (INTERACTIVE CHAPTER STAGE)
           ==================================================================== */}
       <section id="lifecycle" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
               03 · Stellar Evolution
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Five Stages of a Star&apos;s Life
             </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-400">
+              Mass dictates everything about a star&apos;s destiny, from how quickly it burns through hydrogen to whether it fades quietly as a white dwarf or detonates as a supernova. Step through each chapter below to follow the full evolutionary cycle.
+            </p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -471,7 +474,7 @@ export default function App() {
             <figure className="overflow-hidden rounded-xl bg-black">
               <img
                 src={activeStage.image}
-                alt={`${activeStage.title} — ${activeStage.credit}`}
+                alt={`${activeStage.title}: ${activeStage.credit}`}
                 className="h-[320px] w-full object-cover object-center sm:h-[420px]"
               />
               <figcaption className="border-t border-white/10 bg-[#080c18] px-4 py-2.5 text-xs text-slate-400">
@@ -499,7 +502,7 @@ export default function App() {
       </section>
 
       {/* ====================================================================
-          04 — NOTABLE STARS REGISTRY (OBSERVATORY LEDGER TABLE)
+          04: NOTABLE STARS REGISTRY (OBSERVATORY LEDGER TABLE)
           ==================================================================== */}
       <section id="catalog" className="border-y border-white/10 bg-[#080c17] py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -512,8 +515,8 @@ export default function App() {
                 Notable Stars in the Night Sky
               </h2>
             </div>
-            <p className="max-w-md text-sm text-slate-400">
-              Six reference stars spanning nearby red dwarfs, Cepheid variables, and luminous supergiants.
+            <p className="max-w-md text-sm leading-relaxed text-slate-400">
+              Six well-studied reference stars spanning nearby red dwarfs, Cepheid navigation beacons, and massive supergiants nearing the end of their lives.
             </p>
           </div>
 
@@ -555,17 +558,20 @@ export default function App() {
       </section>
 
       {/* ====================================================================
-          05 — OBSERVATORY GALLERY (ASYMMETRIC PHOTO-FIRST GRID)
+          05: OBSERVATORY GALLERY (ASYMMETRIC PHOTO-FIRST GRID)
           ==================================================================== */}
       <section id="gallery" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
+          <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
               05 · Space Telescope Archive
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Observatory Gallery
             </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+              Infrared and ultraviolet captures from the James Webb, Hubble, Spitzer, and Solar Dynamics space telescopes. Click any plate to read the full astronomical notes.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-2">

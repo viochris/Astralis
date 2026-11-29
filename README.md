@@ -1,8 +1,8 @@
 <div align="center">
 
-# Astralis — Guide to the Stars & Stellar Evolution
+# Astralis: Guide to the Stars and Stellar Evolution
 
-**An interactive astronomy and astrophysics web atlas: explore internal stellar anatomy, compare O–M spectral star classes, follow the five stages of stellar evolution, and browse NASA Webb &amp; Hubble imagery — all in one fast, responsive app.**
+**An interactive astronomy and astrophysics web atlas where you can explore internal stellar anatomy, compare O-M spectral star classes, follow the five stages of stellar evolution, and browse NASA Webb and Hubble imagery in one fast, responsive app.**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-viochris%2FStarborn-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/viochris/Starborn)
 [![React](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -85,7 +85,7 @@ Astronomy resources are often split between dense academic tables and overly fla
 ### Design goals
 
 * **Editorial readability first.** Clean typography (`Space Grotesk` + `Inter`), generous whitespace, and crisp contrast on a deep-space dark theme (`#060913`).
-* **Lightweight and responsive.** No heavy WebGL runtime—instant page loads, smooth CSS transitions, and a clean mobile drawer menu.
+* **Lightweight and responsive.** Zero external 3D bundle overhead, using a single lightweight WebGL shader for the star preview alongside instant page loads, smooth CSS transitions, and a clean mobile drawer menu.
 * **Authentic imagery.** Real NASA and ESO observations rather than synthetic placeholders or cluttered particle blobs.
 * **Accessible navigation.** Fixed top navigation with `scroll-padding-top` clearance, `Escape`-key modal/menu dismissal, and `prefers-reduced-motion` support.
 
