@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  ArrowUpRight,
   Menu,
   Telescope,
   X
@@ -659,28 +660,124 @@ export default function App() {
       {/* ====================================================================
           FOOTER
           ==================================================================== */}
-      <footer className="border-t border-white/10 bg-[#050811] py-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-8">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <AstralisLogo className="h-6 w-6 shrink-0" />
-              <span className="font-display text-base font-bold text-white">Astralis</span>
+      <footer className="relative overflow-hidden border-t border-white/10 bg-[#050811] pt-16 pb-12">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="mx-auto max-w-7xl px-6 sm:px-8">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+            <div className="sm:col-span-2 lg:col-span-4">
+              <a href="#top" className="inline-flex items-center gap-2.5">
+                <AstralisLogo className="h-7 w-7 shrink-0" />
+                <div>
+                  <span className="font-display block text-base font-bold tracking-tight text-white">
+                    Astralis
+                  </span>
+                  <span className="block text-[11px] font-medium tracking-wider text-amber-400/90 uppercase">
+                    Astrophysics & Stellar Atlas
+                  </span>
+                </div>
+              </a>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+                An interactive reference covering internal stellar structure, the Morgan-Keenan spectral sequence in real-time 3D WebGL, evolutionary pathways from molecular clouds to compact remnants, and calibrated observatory photography.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#spectrum"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-amber-300"
+                >
+                  Open 3D Spectrum
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="https://github.com/viochris/Starborn"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/[0.07]"
+                >
+                  GitHub Repository
+                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                </a>
+              </div>
             </div>
-            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
-              An interactive guide to stars, spectral classification, and stellar evolution. Photography and timelapse footage courtesy of NASA, ESA, CSA, STScI, JPL-Caltech, and ESO.
-            </p>
+
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-semibold tracking-[0.16em] text-amber-400 uppercase">
+                Atlas Sections
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {navLinks.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="text-sm text-slate-400 transition hover:text-white"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-3">
+              <h3 className="text-xs font-semibold tracking-[0.16em] text-amber-400 uppercase">
+                Observatory Sources
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  { label: 'NASA Webb Telescope', href: 'https://science.nasa.gov/mission/webb/' },
+                  { label: 'NASA Solar Dynamics', href: 'https://sdo.gsfc.nasa.gov/' },
+                  { label: 'ESA Hubble Archive', href: 'https://esahubble.org/' },
+                  { label: 'ESO ALMA Observatory', href: 'https://www.eso.org/public/' }
+                ].map((source) => (
+                  <li key={source.label}>
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-400 transition hover:text-white"
+                    >
+                      <span>{source.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3">
+              <h3 className="text-xs font-semibold tracking-[0.16em] text-amber-400 uppercase">
+                Imagery & Model Notes
+              </h3>
+              <p className="mt-4 text-xs leading-relaxed text-slate-400">
+                Deep-field plates, solar EUV observations, and Milky Way timelapse footage are courtesy of NASA, ESA, CSA, STScI, JPL-Caltech, and ESO.
+              </p>
+              <div className="mt-4 rounded-xl border border-white/10 bg-[#0b101d]/80 p-3.5">
+                <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Spectral System</span>
+                  <span className="font-mono text-slate-200">O B A F G K M</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>3D Renderer</span>
+                  <span className="font-mono text-slate-200">Native WebGL GLSL</span>
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Gallery Archive</span>
+                  <span className="font-mono text-slate-200">{GALLERY_ITEMS.length} Calibrated Plates</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            {navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-xs font-medium text-slate-400 transition hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
+          <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 pb-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:pb-0 sm:pr-24">
+            <p>
+              Astralis Stellar Atlas. Educational astrophysics guide built with React, TypeScript, Tailwind CSS, and WebGL.
+            </p>
+            <p className="font-mono text-[11px] text-slate-400">
+              MIT License · Public Domain Space Imagery
+            </p>
           </div>
         </div>
       </footer>
