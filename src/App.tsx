@@ -290,16 +290,41 @@ export default function App() {
           ==================================================================== */}
       <section id="spectrum" className="border-y border-white/10 bg-[#080c17] py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
-              02 · Morgan-Keenan Scale
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Stellar Temperature and Spectral Classes
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-400">
-              A star&apos;s surface temperature determines both its color and the absorption lines visible in its light, ranging from scorching blue O-type supergiants down to cool red M-type dwarfs. Choose any spectral class below to inspect its 3D photosphere simulation and physical properties.
-            </p>
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+                02 · Morgan-Keenan Scale
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Stellar Temperature and Spectral Classes
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
+                A star&apos;s surface temperature determines both its color and the absorption lines visible in its light, ranging from scorching blue O-type supergiants down to cool red M-type dwarfs. Choose any spectral class below to inspect its 3D photosphere simulation and physical properties.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster="/videos/solar-corona-poster.jpg"
+                  className="aspect-video w-full object-cover"
+                  aria-label="Extreme ultraviolet observation of solar corona rotation and magnetic loops"
+                >
+                  <source src="/videos/solar-corona.mp4" type="video/mp4" />
+                </video>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060913]/90 via-[#060913]/40 to-transparent px-4 py-3">
+                  <figcaption className="flex items-center justify-between text-[11px] text-slate-300">
+                    <span className="font-medium text-white">Solar Corona Dynamics</span>
+                    <span className="text-slate-400">NASA SDO / ESO · G2V Reference</span>
+                  </figcaption>
+                </div>
+              </figure>
+            </div>
           </div>
 
           {/* Continuous Horizontal Spectrum Bar */}
