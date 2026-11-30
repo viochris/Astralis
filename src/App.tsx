@@ -19,6 +19,40 @@ import {
   type GalleryItem
 } from './data/starsData';
 
+interface SectionVideoCardProps {
+  src: string;
+  poster: string;
+  ariaLabel: string;
+  title: string;
+  credit: string;
+}
+
+/** Framed autoplay cosmic observation video used in section headers. */
+function SectionVideoCard({ src, poster, ariaLabel, title, credit }: SectionVideoCardProps) {
+  return (
+    <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster={poster}
+        className="aspect-video w-full object-cover"
+        aria-label={ariaLabel}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060913]/90 via-[#060913]/40 to-transparent px-4 py-3">
+        <figcaption className="flex items-center justify-between text-[11px] text-slate-300">
+          <span className="font-medium text-white">{title}</span>
+          <span className="text-slate-400">{credit}</span>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeLayerId, setActiveLayerId] = useState<string>(STELLAR_LAYERS[0].id);
@@ -304,26 +338,13 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5">
-              <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  poster="/videos/solar-corona-poster.jpg"
-                  className="aspect-video w-full object-cover"
-                  aria-label="Extreme ultraviolet observation of solar corona rotation and magnetic loops"
-                >
-                  <source src="/videos/solar-corona.mp4" type="video/mp4" />
-                </video>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060913]/90 via-[#060913]/40 to-transparent px-4 py-3">
-                  <figcaption className="flex items-center justify-between text-[11px] text-slate-300">
-                    <span className="font-medium text-white">Solar Corona Dynamics</span>
-                    <span className="text-slate-400">NASA SDO / ESO · G2V Reference</span>
-                  </figcaption>
-                </div>
-              </figure>
+              <SectionVideoCard
+                src="/videos/solar-corona.mp4"
+                poster="/videos/solar-corona-poster.jpg"
+                ariaLabel="Extreme ultraviolet observation of solar corona rotation and magnetic loops"
+                title="Solar Corona Dynamics"
+                credit="NASA SDO / ESO · G2V Reference"
+              />
             </div>
           </div>
 
@@ -439,41 +460,51 @@ export default function App() {
           03: STELLAR EVOLUTION (INTERACTIVE CHAPTER STAGE)
           ==================================================================== */}
       <section id="lifecycle" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
               03 · Stellar Evolution
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Five Stages of a Star&apos;s Life
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-400">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
               Mass dictates everything about a star&apos;s destiny, from how quickly it burns through hydrogen to whether it fades quietly as a white dwarf or detonates as a supernova. Step through each chapter below to follow the full evolutionary cycle.
             </p>
+
+            <div className="mt-6 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveStageIdx((prev) => (prev - 1 + LIFE_STAGES.length) % LIFE_STAGES.length)
+                }
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition hover:border-white/35 hover:text-white"
+                aria-label="Previous stage"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <span className="px-2 font-display text-xs font-medium text-slate-400">
+                0{activeStageIdx + 1} / 0{LIFE_STAGES.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveStageIdx((prev) => (prev + 1) % LIFE_STAGES.length)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition hover:border-white/35 hover:text-white"
+                aria-label="Next stage"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveStageIdx((prev) => (prev - 1 + LIFE_STAGES.length) % LIFE_STAGES.length)
-              }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition hover:border-white/35 hover:text-white"
-              aria-label="Previous stage"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <span className="px-2 font-display text-xs font-medium text-slate-400">
-              0{activeStageIdx + 1} / 0{LIFE_STAGES.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setActiveStageIdx((prev) => (prev + 1) % LIFE_STAGES.length)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition hover:border-white/35 hover:text-white"
-              aria-label="Next stage"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
+          <div className="lg:col-span-5">
+            <SectionVideoCard
+              src="/videos/supernova-breakout.mp4"
+              poster="/videos/supernova-breakout-poster.jpg"
+              ariaLabel="Visualization of a core-collapse supernova shockwave breaking through stellar material"
+              title="Supernova Breakout"
+              credit="ESO Visualization · Core Collapse"
+            />
           </div>
         </div>
 
