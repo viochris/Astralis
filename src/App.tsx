@@ -853,14 +853,14 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Scroll back to top"
-        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b101d]/90 px-4 py-2.5 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-amber-400/60 hover:text-amber-300 ${
+        title="Back to top"
+        className={`fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0b101d]/90 text-amber-400 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-amber-400/60 hover:bg-[#11182c] hover:text-amber-300 ${
           showScrollTop
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-3 opacity-0'
         }`}
       >
-        <span>Top</span>
-        <ArrowUp className="h-3.5 w-3.5 text-amber-400" />
+        <ArrowUp className="h-4 w-4" aria-hidden="true" />
       </button>
 
       {/* ====================================================================
