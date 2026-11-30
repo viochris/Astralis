@@ -230,7 +230,7 @@ flowchart LR
 | **3D Star Engine** | Native WebGL 1.0 + GLSL (`Star3DCanvas.tsx`) | Real-time procedural 3D solar granulation, sunspots, limb darkening, and corona without external 3D dependencies |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite` | Utility layout grids, hairline dividers, focus states, and responsive breakpoints |
 | **Icons** | [Lucide React](https://lucide.dev/) (`lucide-react`) | Crisp directional arrows (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `ArrowUpRight`), `Telescope`, `Menu`, `X` |
-| **Typography** | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) &amp; [Inter](https://fonts.google.com/specimen/Inter) | Technical geometric display headlines paired with clean long-form body legibility |
+| **Typography** | [Newsreader](https://fonts.google.com/specimen/Newsreader), [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) &amp; [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) | Editorial serif headings (with true italic accents), crisp humanist prose, geometric display counters, and archival mono telemetry |
 | **Build Tooling** | [Vite 8](https://vite.dev/) &amp; [esbuild](https://esbuild.github.io/) | Fast HMR dev server (`port 3000`) and optimized static production bundling |
 | **Media Processing** | `ffmpeg` (`libx264`, `yuv420p`, `+faststart`) | Trimmed intro/outro slates, stripped audio, and generated fast-start web MP4 clips and JPEG posters |
 
@@ -254,7 +254,7 @@ starborn/
 │   ├── data/
 │   │   └── starsData.ts                  # Typed stellar anatomy layers, O-M classes, 5 stages, catalog & 8-plate gallery
 │   ├── App.tsx                           # Main editorial sections, SectionVideoCard helper, filters, lightbox & footer
-│   ├── index.css                         # Tailwind CSS v4 import, Space Grotesk/Inter font vars & scroll-padding-top
+│   ├── index.css                         # Tailwind CSS v4 import, Newsreader/Jakarta/Grotesk/Mono tokens & scroll clearance
 │   └── main.tsx                          # React 19 root mount
 ├── index.html                            # Document shell, Google Fonts & metadata
 ├── metadata.json                         # Project metadata

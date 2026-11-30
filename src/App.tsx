@@ -212,11 +212,11 @@ export default function App() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+            <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-300">
               Astrophysics &amp; Stellar Atlas
             </p>
-            <h1 className="mt-3 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-6xl lg:text-7xl">
-              Understanding the Stars
+            <h1 className="mt-3 font-editorial text-5xl font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-7xl lg:text-[5.25rem]">
+              Understanding <em className="font-normal italic text-amber-100">the Stars</em>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
               Every star begins inside a dark cloud of interstellar gas and dust before gravity ignites nuclear fusion at its core. Explore internal stellar structure, compare spectral temperatures in real-time 3D, and browse telescope imagery from NASA and ESO.
@@ -272,11 +272,11 @@ export default function App() {
 
           {/* Right: Clean Hairline Layer Index */}
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+            <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-400">
               01 · Internal Structure
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              How a Star Works Inside
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              How a Star <em className="font-normal italic text-amber-100">Works Inside</em>
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
               Stars remain stable for billions of years through hydrostatic equilibrium, a continuous balance where inward gravitational collapse is countered by outward thermal pressure from nuclear fusion. Select any layer below to examine how energy travels from the core to open space.
@@ -294,7 +294,7 @@ export default function App() {
                       className="flex w-full items-center justify-between gap-4 text-left"
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="font-display text-xs font-semibold text-amber-400">
+                        <span className="font-mono-tech text-xs font-medium text-amber-400">
                           0{index + 1}
                         </span>
                         <span
@@ -305,7 +305,9 @@ export default function App() {
                           {layer.name}
                         </span>
                       </div>
-                      <span className="text-xs font-medium text-slate-400">{layer.temp}</span>
+                      <span className="font-mono-tech text-xs font-medium text-slate-400">
+                        {layer.temp}
+                      </span>
                     </button>
 
                     {isOpen && (
@@ -315,7 +317,8 @@ export default function App() {
                           {layer.detail}
                         </p>
                         <p className="mt-2.5 text-xs text-slate-500">
-                          Depth profile: <span className="text-slate-300">{layer.depth}</span>
+                          Depth profile:{' '}
+                          <span className="font-mono-tech text-slate-300">{layer.depth}</span>
                         </p>
                       </div>
                     )}
@@ -334,11 +337,12 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+              <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-400">
                 02 · Morgan-Keenan Scale
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Stellar Temperature and Spectral Classes
+              <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Stellar Temperature &amp;{' '}
+                <em className="font-normal italic text-amber-100">Spectral Classes</em>
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
                 A star&apos;s surface temperature determines both its color and the absorption lines visible in its light, ranging from scorching blue O-type supergiants down to cool red M-type dwarfs. Choose any spectral class below to inspect its 3D photosphere simulation and physical properties.
@@ -383,7 +387,7 @@ export default function App() {
                     }}
                   />
                   <span className="font-display text-sm font-bold">{cls.code}</span>
-                  <span className="hidden text-[10px] text-slate-400 sm:inline">
+                  <span className="hidden font-mono-tech text-[10px] text-slate-400 sm:inline">
                     {cls.temperature.split(' ')[0]} K
                   </span>
                 </button>
@@ -408,10 +412,10 @@ export default function App() {
             {/* Clean Typographic Ledger */}
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                <h3 className="font-editorial text-2xl font-semibold text-white sm:text-4xl">
                   {activeSpectral.name}
                 </h3>
-                <span className="text-xs font-medium text-amber-300">
+                <span className="font-mono-tech text-xs font-medium text-amber-300">
                   {activeSpectral.prevalence} of Milky Way stars
                 </span>
               </div>
@@ -469,12 +473,12 @@ export default function App() {
           ==================================================================== */}
       <section id="lifecycle" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+          <div className="order-1 lg:order-2 lg:col-span-7">
+            <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-400">
               03 · Stellar Evolution
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Five Stages of a Star&apos;s Life
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              Five Stages of a <em className="font-normal italic text-amber-100">Star&apos;s Life</em>
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
               Mass dictates everything about a star&apos;s destiny, from how quickly it burns through hydrogen to whether it fades quietly as a white dwarf or detonates as a supernova. Step through each chapter below to follow the full evolutionary cycle.
@@ -491,7 +495,7 @@ export default function App() {
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
-              <span className="px-2 font-display text-xs font-medium text-slate-400">
+              <span className="px-2 font-mono-tech text-xs font-medium text-slate-400">
                 0{activeStageIdx + 1} / 0{LIFE_STAGES.length}
               </span>
               <button
@@ -505,7 +509,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <SectionVideoCard
               src="/videos/supernova-breakout.mp4"
               poster="/videos/supernova-breakout-poster.jpg"
@@ -531,7 +535,9 @@ export default function App() {
                     : 'text-slate-400 hover:bg-white/[0.03] hover:text-slate-200'
                 }`}
               >
-                <span className="block text-[11px] font-medium text-amber-400">0{idx + 1}</span>
+                <span className="block font-mono-tech text-[11px] font-medium text-amber-400">
+                  0{idx + 1}
+                </span>
                 <span className="mt-0.5 block truncate font-display text-sm font-semibold">
                   {stage.title}
                 </span>
@@ -556,8 +562,12 @@ export default function App() {
           </div>
 
           <div className="lg:col-span-5">
-            <span className="text-xs font-medium text-amber-300">{activeStage.timescale}</span>
-            <h3 className="mt-2 font-display text-3xl font-bold text-white">{activeStage.title}</h3>
+            <span className="font-mono-tech text-xs font-medium text-amber-300">
+              {activeStage.timescale}
+            </span>
+            <h3 className="mt-2 font-editorial text-3xl font-semibold text-white sm:text-4xl">
+              {activeStage.title}
+            </h3>
             <p className="mt-1 text-sm font-medium text-slate-400">{activeStage.subtitle}</p>
             <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
               {activeStage.description}
@@ -565,7 +575,7 @@ export default function App() {
 
             <div className="mt-7 flex items-baseline justify-between border-t border-white/10 pt-5">
               <span className="text-xs text-slate-400">{activeStage.metricLabel}</span>
-              <span className="font-display text-base font-semibold text-white">
+              <span className="font-mono-tech text-sm font-medium text-white">
                 {activeStage.metricValue}
               </span>
             </div>
@@ -578,18 +588,23 @@ export default function App() {
           ==================================================================== */}
       <section id="catalog" className="border-y border-white/10 bg-[#080c17] py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+          <div className="mb-10 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-400">
                 04 · Star Registry
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Notable Stars in the Night Sky
+              <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Notable Stars in the <em className="font-normal italic text-amber-100">Night Sky</em>
               </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-400">
+                Six well-studied reference stars spanning nearby red dwarfs, Cepheid navigation beacons, and massive supergiants nearing the end of their lives.
+              </p>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-slate-400">
-              Six well-studied reference stars spanning nearby red dwarfs, Cepheid navigation beacons, and massive supergiants nearing the end of their lives.
-            </p>
+            <div className="lg:col-span-5 lg:text-right">
+              <p className="font-mono-tech text-xs text-slate-500">
+                {NOTABLE_STARS.length} Benchmark Anchors · Morgan-Keenan · Distance (ly)
+              </p>
+            </div>
           </div>
 
           <div className="divide-y divide-white/10 border-y border-white/10">
@@ -612,11 +627,11 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="text-xs font-medium text-amber-300 md:col-span-2">
+                <div className="font-mono-tech text-xs font-medium text-amber-300 md:col-span-2">
                   {star.spectral}
                 </div>
 
-                <div className="font-display text-sm font-semibold text-slate-200 md:col-span-1">
+                <div className="font-mono-tech text-sm font-medium text-slate-200 md:col-span-1">
                   {star.distance}
                 </div>
 
@@ -633,20 +648,20 @@ export default function App() {
           05: OBSERVATORY GALLERY (ASYMMETRIC PHOTO-FIRST GRID)
           ==================================================================== */}
       <section id="gallery" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-400">
+        <div className="mb-10 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+          <div className="order-1 lg:order-2 lg:col-span-7 lg:text-right">
+            <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-amber-400">
               05 · Space Telescope Archive
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Observatory Gallery
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              Observatory <em className="font-normal italic text-amber-100">Gallery</em>
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+            <p className="mt-2.5 max-w-xl text-base leading-relaxed text-slate-400 lg:ml-auto">
               Infrared and ultraviolet captures from the James Webb, Hubble, Spitzer, and Solar Dynamics space telescopes. Click any plate to read the full astronomical notes.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="order-2 flex flex-wrap gap-2 lg:order-1 lg:col-span-5">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -710,7 +725,9 @@ export default function App() {
                   <h3 className="font-display text-lg font-semibold text-white group-hover:text-amber-300">
                     {item.title}
                   </h3>
-                  <span className="shrink-0 text-xs text-slate-400">{item.distance}</span>
+                  <span className="shrink-0 font-mono-tech text-xs text-slate-400">
+                    {item.distance}
+                  </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-400">
                   {item.telescope} · {item.category}
@@ -893,12 +910,12 @@ export default function App() {
             />
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-amber-400">
+                <span className="font-mono-tech text-xs font-medium text-amber-400">
                   {lightboxItem.category} · {lightboxItem.distance}
                 </span>
                 <span className="text-xs text-slate-400">{lightboxItem.telescope}</span>
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold text-white">
+              <h3 className="mt-2 font-editorial text-2xl font-semibold text-white sm:text-3xl">
                 {lightboxItem.title}
               </h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">{lightboxItem.description}</p>
