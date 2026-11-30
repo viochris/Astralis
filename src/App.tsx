@@ -4,10 +4,10 @@ import {
   ArrowRight,
   ArrowUp,
   Menu,
-  Sparkles,
   Telescope,
   X
 } from 'lucide-react';
+import { AstralisLogo } from './components/AstralisLogo';
 import { Star3DCanvas } from './components/Star3DCanvas';
 import {
   GALLERY_ITEMS,
@@ -83,9 +83,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#060913]/80 backdrop-blur-lg">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
+            <AstralisLogo className="h-7 w-7 shrink-0" />
             <span className="font-display text-base font-bold tracking-tight text-white">
               Astralis
             </span>
@@ -634,8 +632,8 @@ export default function App() {
       <footer className="border-t border-white/10 bg-[#050811] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-8">
           <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-amber-400" />
+            <div className="flex items-center gap-2.5">
+              <AstralisLogo className="h-6 w-6 shrink-0" />
               <span className="font-display text-base font-bold text-white">Astralis</span>
             </div>
             <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">

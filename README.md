@@ -319,6 +319,6 @@ Code in this repository is provided as an open portfolio project. Astronomical p
 
 Built by [@viochris](https://github.com/viochris)
 
-🐙 **[GitHub Repository](https://github.com/viochris/Starborn)** · 🐛 **[Report an Issue](https://github.com/viochris/Starborn/issues)**
+**[GitHub Repository](https://github.com/viochris/Starborn)** · **[Report an Issue](https://github.com/viochris/Starborn/issues)**
 
 </div>
