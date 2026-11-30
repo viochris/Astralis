@@ -247,19 +247,27 @@ export default function App() {
           ==================================================================== */}
       <section id="anatomy" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Left: Clean NASA SDO Image */}
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-xl bg-black">
+          {/* Left: Clean NASA SDO Image + Related Chromosphere Loops Video */}
+          <div className="space-y-5 lg:col-span-5">
+            <figure className="overflow-hidden rounded-2xl border border-white/10 bg-black">
               <img
                 src="/images/sun.jpg"
                 alt="Extreme ultraviolet view of the Sun's magnetic corona from NASA SDO"
-                className="h-[380px] w-full object-cover object-center sm:h-[460px]"
+                className="h-[280px] w-full object-cover object-center sm:h-[320px]"
               />
               <figcaption className="flex items-center justify-between border-t border-white/10 bg-[#080c18] px-4 py-3 text-xs text-slate-400">
                 <span>Solar Corona &amp; Magnetic Loops</span>
                 <span className="text-slate-300">NASA SDO · AIA 171 Å</span>
               </figcaption>
             </figure>
+
+            <SectionVideoCard
+              src="/videos/chromosphere-loops.mp4"
+              poster="/videos/chromosphere-loops-poster.jpg"
+              ariaLabel="Close-up flyover of solar chromosphere plasma filaments and coronal magnetic loops"
+              title="Chromosphere & Magnetic Loops"
+              credit="ESO · Solar Surface Dynamics"
+            />
           </div>
 
           {/* Right: Clean Hairline Layer Index */}
