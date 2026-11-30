@@ -63,7 +63,7 @@ At a glance:
 |---|---|
 | **Type** | Responsive static web application (React 19 + TypeScript + Tailwind CSS v4) |
 | **What it does** | Interactive stellar anatomy explorer, O–M spectral star classifier, 5-stage stellar evolution timeline, notable stars catalog, and filterable NASA gallery with lightbox |
-| **Media** | Local 1080p Milky Way timelapse MP4 hero + 8 cropped NASA Webb, Hubble, Spitzer &amp; SDO images |
+| **Media** | 4 local HD MP4 clips (`hero-cosmos`, `chromosphere-loops`, `solar-corona`, `supernova-breakout`) + 8 NASA Webb, Hubble, Spitzer &amp; SDO images |
 | **Languages** | TypeScript, CSS, HTML |
 | **Data storage** | Static typed dataset (`src/data/starsData.ts`), zero backend or database required |
 | **Hosting** | Deployable to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages) |
@@ -100,16 +100,18 @@ Astronomy resources are often split between dense academic tables and overly fla
 
 ### 2. Interactive stellar anatomy explorer
 
-* Borderless NASA Solar Dynamics Observatory (`AIA 171 Å`) coronal photography paired with an expandable hairline accordion covering **Thermonuclear Core**, **Radiative &amp; Convective Zones**, **Photosphere**, and **Chromosphere &amp; Corona**.
+* NASA Solar Dynamics Observatory (`AIA 171 Å`) extreme-ultraviolet photography paired directly below with a looping solar chromosphere &amp; magnetic loops HD video (`public/videos/chromosphere-loops.mp4`), balanced beside an expandable hairline accordion covering **Thermonuclear Core**, **Radiative &amp; Convective Zones**, **Photosphere**, and **Chromosphere &amp; Corona**.
 
-### 3. Morgan–Keenan spectral classification (`O · B · A · F · G · K · M`)
+### 3. Morgan-Keenan spectral classification (`O · B · A · F · G · K · M`)
 
+* Two-column header pairing an overview of stellar surface temperatures with a looping NASA SDO / ESO **Solar Corona Dynamics** reference video (`public/videos/solar-corona.mp4`).
 * Continuous 7-class horizontal spectrum selector bar.
 * Live **3D WebGL solar/stellar photosphere simulation** (`Star3DCanvas.tsx`) featuring procedural 3D convection granulation, sunspot pores, limb darkening, volumetric corona, and drag-to-rotate interaction across all seven spectral temperatures.
 * Displays Milky Way prevalence, surface temperature, mass (`M☉`), luminosity (`L☉`), lifespan, and benchmark star examples (*Rigel*, *Sirius A*, *The Sun*, *Proxima Centauri*, etc.).
 
 ### 4. Five-stage stellar evolution stage
 
+* Two-column header pairing the interactive chapter controls with a looping ESO **Supernova Breakout** core-collapse visualization (`public/videos/supernova-breakout.mp4`).
 * Interactive chapter stage (**01 Stellar Nebula**, **02 Protostar &amp; Ignition**, **03 Main Sequence**, **04 Giant &amp; Supernova**, **05 Stellar Remnant**) with previous/next controls and direct stage selector.
 * Paired with real telescope photography (*Carina Nebula Cosmic Cliffs*, *W5 Star-Forming Region*, *Solar Corona*, *Crab Nebula*, *Southern Ring Nebula*).
 
@@ -126,20 +128,37 @@ Astronomy resources are often split between dense academic tables and overly fla
 
 ## Screenshots
 
-> The landing hero view is shown at the top of this README. Below are the main interactive sections captured at `1440×900` HD resolution. All README screenshots live in the [`img/`](./img) folder.
+> The landing hero view is shown at the top of this README. Below are the primary interactive sections captured at `2880×1800` Retina HD resolution (`1440×900` @ `2x` DPR) so every plate, label, and 3D WebGL simulation remains sharp. All README screenshots live in the [`img/`](./img) folder.
 
-### Stellar Structure &amp; 3D Spectral Explorer
+### Internal Stellar Structure
 
-| How a Star Works Inside | Spectral Types (O – M) |
-|:---:|:---:|
-| ![How a Star Works Inside section with NASA SDO solar corona photo and hairline accordion](img/02-anatomy.png) | ![Spectral Types O-M explorer showing interactive 3D WebGL Class G Sun simulation and metrics](img/03-spectrum.png) |
-| Borderless NASA SDO extreme-ultraviolet solar imagery paired with the 4-layer hairline accordion. | Interactive Morgan–Keenan spectrum bar with a live draggable 3D WebGL Sun simulation (Class G). |
+<div align="center">
+
+<img src="img/02-anatomy.png" alt="How a Star Works Inside section with NASA SDO solar corona photo, chromosphere magnetic loops video, and hairline accordion" width="860" />
+
+<sub>NASA SDO AIA 171 Å coronal photography stacked above the ESO chromosphere magnetic loops video, paired with the 4-layer hairline accordion.</sub>
+
+</div>
+
+### 3D Spectral Explorer (`O · B · A · F · G · K · M`)
+
+<div align="center">
+
+<img src="img/03-spectrum.png" alt="Spectral Types O-M explorer showing Solar Corona Dynamics video, O-M spectrum bar, interactive 3D WebGL Class G Sun simulation, and metrics" width="860" />
+
+<sub>Morgan-Keenan spectrum selector paired with the Solar Corona reference video and a draggable 3D WebGL photosphere simulation (Class G).</sub>
+
+</div>
 
 ### Observatory Gallery
 
-<img src="img/04-gallery.png" alt="Observatory Gallery showing panoramic Cosmic Cliffs of Carina plate, filters, and NASA Webb, Hubble, and Spitzer plates" width="860" />
+<div align="center">
 
-<sub>Asymmetric photo-first archive showcasing imagery from James Webb, Hubble, Spitzer, and NASA SDO with click-to-inspect lightbox previews.</sub>
+<img src="img/04-gallery.png" alt="Observatory Gallery showing category filters, panoramic Cosmic Cliffs of Carina plate, Westerlund 2, Crab Nebula, Southern Ring Nebula, and W5 clouds" width="860" />
+
+<sub>Asymmetric photo-first archive showcasing imagery from James Webb, Hubble, Spitzer, and NASA SDO with category filters and click-to-inspect lightbox previews.</sub>
+
+</div>
 
 ---
 
@@ -158,7 +177,7 @@ flowchart LR
     end
 
     subgraph Assets["Static Public Media"]
-        VID["public/videos/hero-cosmos.mp4"]
+        VID["public/videos/*.mp4 (Hero, Chromosphere, Corona, Supernova)"]
         IMG["public/images/*.jpg (NASA Webb/Hubble/SDO)"]
     end
 
@@ -190,8 +209,8 @@ starborn/
 ├── img/                        # HD README screenshots (4 files)
 ├── public/
 │   ├── images/                 # NASA Webb, Hubble, Spitzer & SDO photography (8 files)
-│   ├── videos/                 # 1080p ALMA Milky Way timelapse & poster image
-│   └── favicon.svg             # Custom Astralis orbital star browser icon
+│   ├── videos/                 # Hero timelapse, solar corona, chromosphere & supernova MP4 clips + posters
+│   └── favicon.svg             # Custom open Astralis orbital star browser icon
 ├── src/
 │   ├── components/
 │   │   ├── AstralisLogo.tsx    # Custom geometric orbital star vector emblem
