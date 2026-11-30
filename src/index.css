@@ -2,8 +2,10 @@
 
 @layer base {
   :root {
-    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-editorial: 'Newsreader', Georgia, Cambria, serif;
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono-tech: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   html {
@@ -13,10 +15,24 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+
+  button,
+  a[href],
+  [role="tab"] {
+    cursor: pointer;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-tech);
 }
 
 @keyframes pulseCorona {

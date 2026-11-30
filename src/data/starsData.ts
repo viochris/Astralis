@@ -393,5 +393,25 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: '/images/sun.jpg',
     description:
       'An extreme-ultraviolet portrait taken at 171 Angstroms by NASA’s Solar Dynamics Observatory, highlighting plasma heated to roughly 600,000 Kelvin. Sweeping magnetic field lines arch above active sunspot regions, channeling glowing solar material along coronal loops.'
+  },
+  {
+    id: 'pleiades',
+    title: 'The Pleiades (Seven Sisters)',
+    category: 'Young Cluster',
+    telescope: 'Spitzer Space Telescope',
+    distance: '444 Light-Years',
+    image: '/images/pleiades.jpg',
+    description:
+      'Infrared imaging of Messier 45 reveals delicate filaments of interstellar dust sweeping past the hot, young blue stars of the Pleiades open cluster. Formed roughly 100 million years ago, these sibling stars travel together through space while lighting up passing dust clouds.'
+  },
+  {
+    id: 'prominence',
+    title: 'Twisting Solar Prominence',
+    category: 'G-Type Main Sequence',
+    telescope: 'Solar Dynamics Observatory',
+    distance: '149.6 Million km',
+    image: '/images/prominence.jpg',
+    description:
+      'Observed in the 304-Angstrom extreme-ultraviolet channel at roughly 50,000 Kelvin, this solar prominence shows dense chromospheric plasma suspended above the Sun’s limb by tangled magnetic loops. Such arches can remain stable for days before snapping outward into space.'
   }
 ];
