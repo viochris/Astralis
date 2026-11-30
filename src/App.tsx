@@ -590,21 +590,42 @@ export default function App() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid grid-cols-1 gap-8 ${
+            filteredGallery.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
           {filteredGallery.map((item, idx) => {
-            const isFeatured = galleryFilter === 'All' && idx === 0;
+            const isAll = galleryFilter === 'All';
+            const isLeadFeatured = isAll && idx === 0;
+            const isTwoColLastWide = isAll && idx === filteredGallery.length - 1;
+            const isNurseryLastWide =
+              !isAll && filteredGallery.length === 4 && idx === filteredGallery.length - 1;
+
+            const spanClass = isLeadFeatured
+              ? 'sm:col-span-2'
+              : isTwoColLastWide
+                ? 'sm:col-span-2 lg:col-span-1'
+                : isNurseryLastWide
+                  ? 'lg:col-span-3'
+                  : '';
+
+            const heightClass = isLeadFeatured
+              ? 'h-72 sm:h-80'
+              : isTwoColLastWide
+                ? 'h-60 sm:h-72 lg:h-60'
+                : isNurseryLastWide
+                  ? 'h-60 lg:h-80'
+                  : 'h-60';
+
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setLightboxItem(item)}
-                className={`group text-left ${isFeatured ? 'sm:col-span-2' : ''}`}
+                className={`group text-left ${spanClass}`}
               >
-                <div
-                  className={`overflow-hidden rounded-xl bg-black ${
-                    isFeatured ? 'h-72 sm:h-80' : 'h-60'
-                  }`}
-                >
+                <div className={`overflow-hidden rounded-xl bg-black ${heightClass}`}>
                   <img
                     src={item.image}
                     alt={item.title}

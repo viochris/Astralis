@@ -63,7 +63,7 @@ At a glance:
 |---|---|
 | **Type** | Responsive static web application (React 19 + TypeScript + Tailwind CSS v4) |
 | **What it does** | Interactive stellar anatomy explorer, O–M spectral star classifier, 5-stage stellar evolution timeline, notable stars catalog, and filterable NASA gallery with lightbox |
-| **Media** | Local 1080p Milky Way timelapse MP4 hero + 6 cropped NASA Webb, Hubble, Spitzer &amp; SDO images |
+| **Media** | Local 1080p Milky Way timelapse MP4 hero + 8 cropped NASA Webb, Hubble, Spitzer &amp; SDO images |
 | **Languages** | TypeScript, CSS, HTML |
 | **Data storage** | Static typed dataset (`src/data/starsData.ts`), zero backend or database required |
 | **Hosting** | Deployable to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages) |
@@ -119,7 +119,7 @@ Astronomy resources are often split between dense academic tables and overly fla
 
 ### 6. Filterable NASA observatory gallery &amp; lightbox
 
-* Asymmetric photo-first grid with a panoramic lead plate and category filters (**All**, **Stellar Nursery**, **Remnant**, **Main Sequence**) across six observatory plates.
+* Asymmetric photo-first grid with a panoramic lead plate and category filters (**All**, **Stellar Nursery**, **Remnant**, **Main Sequence**) across eight observatory plates, automatically balancing both 2-column and 3-column responsive layouts with zero orphan gaps.
 * Clicking any plate opens a full-bleed **Lightbox Modal** with telescope source, distance, and astronomical notes, dismissible via backdrop click, close button, or `Escape`.
 
 ---
@@ -189,10 +189,12 @@ Astralis runs completely client-side with zero external API keys or backend depe
 starborn/
 ├── img/                        # HD README screenshots (4 files)
 ├── public/
-│   ├── images/                 # NASA Webb, Hubble, Spitzer & SDO photography (6 files)
-│   └── videos/                 # 1080p ALMA Milky Way timelapse & poster image
+│   ├── images/                 # NASA Webb, Hubble, Spitzer & SDO photography (8 files)
+│   ├── videos/                 # 1080p ALMA Milky Way timelapse & poster image
+│   └── favicon.svg             # Custom Astralis orbital star browser icon
 ├── src/
 │   ├── components/
+│   │   ├── AstralisLogo.tsx    # Custom geometric orbital star vector emblem
 │   │   └── Star3DCanvas.tsx    # Interactive WebGL 3D solar/star photosphere shader
 │   ├── data/
 │   │   └── starsData.ts        # Typed stellar anatomy, spectral classes, stages, catalog & gallery data
