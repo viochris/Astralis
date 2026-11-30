@@ -25,6 +25,7 @@ export default function App() {
   const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
   const [galleryFilter, setGalleryFilter] = useState<string>('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   const activeSpectral =
     SPECTRAL_CLASSES.find((cls) => cls.code === activeSpectralCode) ?? SPECTRAL_CLASSES[4];
@@ -63,8 +64,16 @@ export default function App() {
         setMobileMenuOpen(false);
       }
     };
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 360);
+    };
+    onScroll();
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const navLinks = [
@@ -672,16 +681,26 @@ export default function App() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/30 hover:text-white"
-            >
-              <span>Top</span>
-              <ArrowUp className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
       </footer>
+
+      {/* ====================================================================
+          FLOATING BACK-TO-TOP BUTTON
+          ==================================================================== */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Scroll back to top"
+        className={`fixed bottom-6 right-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0b101d]/90 px-4 py-2.5 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-amber-400/60 hover:text-amber-300 ${
+          showScrollTop
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-3 opacity-0'
+        }`}
+      >
+        <span>Top</span>
+        <ArrowUp className="h-3.5 w-3.5 text-amber-400" />
+      </button>
 
       {/* ====================================================================
           GALLERY LIGHTBOX MODAL
