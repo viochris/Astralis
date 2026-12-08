@@ -29,6 +29,7 @@
 
 ## Important Notice
 
+* **Best viewed on a laptop or desktop.** Astralis is designed and optimized primarily for laptop and desktop screens (1280px and wider). Although the layout remains accessible on phones, running four looping HD observatory videos alongside a real-time 3D WebGL GLSL star shader is better suited to laptop and desktop hardware, where the alternating editorial layout, wide telescope plates, and smooth 60 FPS rendering can be experienced without mobile thermal throttling or cramped framing.
 * **Educational astronomical reference.** Physical measurements presented across the atlas (core fusion temperatures around 15 million K, spectral surface temperatures from 2,400 K to 50,000+ K, solar mass multiples `M☉`, solar luminosities `L☉`, distances in light-years, and evolutionary timescales) are compiled from standard astrophysics references as structured educational ranges rather than raw real-time telescope telemetry.
 * **Public-domain & open observatory media attribution.** All deep-space plates and extreme-ultraviolet solar observations in `public/images/` and `public/videos/` originate from **NASA** (Solar Dynamics Observatory, Spitzer Space Telescope), **ESA/CSA/STScI** (James Webb Space Telescope, Hubble Space Telescope), **JPL-Caltech**, and the **European Southern Observatory (ESO)** (ALMA timelapse and scientific visualizations).
 * **Self-contained local delivery.** Every photograph and compressed H.264 MP4 clip is bundled inside `public/` rather than hotlinked to third-party CDNs, ensuring predictable offline and static deployment without CORS errors or broken upstream URLs.
@@ -116,7 +117,7 @@ Although Astralis is an educational website about stars and stellar evolution, d
 ### Detailed Breakdown: How Each Technology Solves the Problem
 
 #### 1. Making Internal Stellar Structure Tangible (`React 19` + `HTML5 Video` + `Tailwind 12-Col Split`)
-* **The Problem:** A star's interior spans four radically different physical regimes over ratusan ribu kilometer: a 15-million-Kelvin core where quantum tunneling fuses hydrogen into helium, a radiative zone where gamma-ray photons take over 100,000 years to bounce outward, a turbulent convective zone of boiling plasma cells, and an outer atmosphere whose magnetic corona mysteriously spikes back past 1,000,000 K. Static text alone fails to convey the violent magnetic coupling between these layers.
+* **The Problem:** A star's interior spans four radically different physical regimes across hundreds of thousands of kilometers: a 15-million-Kelvin core where quantum tunneling fuses hydrogen into helium, a radiative zone where gamma-ray photons take over 100,000 years to bounce outward, a turbulent convective zone of boiling plasma cells, and an outer atmosphere whose magnetic corona mysteriously spikes back past 1,000,000 K. Static text alone fails to convey the violent magnetic coupling between these layers.
 * **The Solution:** Section `01 · Internal Structure` places a two-tier visual stack on the left (`Solar Corona & Magnetic Loops` NASA SDO `171 Å` photograph on top, `Chromosphere & Magnetic Loops` ESO high-resolution flyover video on the bottom) and a 4-layer hairline accordion on the right. Clicking any layer (**01 Thermonuclear Core** through **04 Chromosphere and Corona**) expands its physical summary, multi-sentence explanation, temperature reading, and radial depth profile (`Inner 25% Radius`, `25% to 100% Radius`, `~500 km Thick`, `Outward to Millions of km`) while keeping both columns aligned in vertical height.
 
 #### 2. Real-Time 3D Star Simulation Without 3D Engine Overhead (`WebGL 1.0` + `GLSL` + `Pointer Events`)
@@ -421,6 +422,7 @@ Because Astralis requires no server runtime or environment variables, `dist/` ca
 
 ## Known Limitations
 
+* **Desktop-first media and WebGL experience.** While responsive breakpoints preserve readable stacking and navigation on smartphones, the alternating side-by-side editorial rhythm, four concurrent HD `<video>` loops, and continuous 3D WebGL shader are tuned for laptop and desktop displays. Mobile devices may pause autoplay under battery-saver rules, render at lower frame rates, or present tighter visual framing.
 * **Static curated astronomical catalog.** Physical quantities and star registry entries are statically defined in `src/data/starsData.ts` rather than queried live from SIMBAD, Gaia, or NASA APIs at runtime.
 * **English-only interface copy.** Scientific narratives and labels are currently written in English.
 * **Manual & browser verification.** Quality assurance currently relies on TypeScript compiler checks (`tsc --noEmit`), Vite production builds, and live Chromium verification rather than an automated unit/E2E test runner.
